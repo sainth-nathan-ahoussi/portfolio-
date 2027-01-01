@@ -1,39 +1,55 @@
 import React from 'react';
-import './hobbies.css';
-import BasketImage from '../../Images/Hobbies/basketball.png';
-import BoxeImage from '../../Images/Hobbies/Boxe.png';
-import FootImage from '../../Images/Hobbies/football.png';
-import PhotoImage from '../../Images/Hobbies/camera.png';
-import MontageImage from '../../Images/Hobbies/montage.png';
-import LanguesImage from '../../Images/Hobbies/languages.png';
-import PianoImage from '../../Images/Hobbies/piano.png';
-import GuitareImage from '../../Images/Hobbies/guitare.png';
-import Musiquemage from '../../Images/Hobbies/musique.png';
-import VoyageImage from '../../Images/Hobbies/voyage.png';
-import JeuImage from '../../Images/Hobbies/jeu.png';
-import ElectroniqueImage from '../../Images/Hobbies/electronique.png';
+import cinemaImage from '../../Images/Hobbies/camera.png';
+import gameImage from '../../Images/Hobbies/jeu.png';
+import guitarImage from '../../Images/Hobbies/guitare.png';
 
-const Hobbies = () => {
-    return (
-        <div class="hobbies">
-        <h4>Hobbies</h4>
-        <h5>Things that matter to me outside of school, these are interests that I pursue for some, and for others, they are actual activities that I engage in.</h5>
-        <div class="grilleHobbies">
-                <div class="Basket"><img src={BasketImage} /> <p>Basketball</p></div>
-                <div class="Boxe"><img src={BoxeImage} /> <p>Boxe</p></div>
-                <div class="Foot"><img src={FootImage} /> <p>Football</p></div>
-                <div class="Photo"><img src={PhotoImage} /> <p>Shooting and Filming</p></div>
-                <div class="Montage"><img src={MontageImage} /> <p>Editing</p></div>
-                <div class="Langues"><img src={LanguesImage} /> <p>Languages</p></div>
-                <div class="Piano"><img src={PianoImage} /> <p>Piano</p></div>
-                <div class="Guitare"><img src={GuitareImage} /> <p>Guitar</p></div>
-                <div class="Musique"><img src={Musiquemage} /> <p>Music</p></div>
-                <div class="Voyager"><img src={VoyageImage} /> <p>Travel</p></div>
-                <div class="Jeu"><img src={JeuImage} /> <p>Videos Games</p></div>
-                <div class="Electronique"><img src={ElectroniqueImage} /> <p>Electronic</p></div>
-                </div>
-        </div>
-    );
-};
+const PASSIONS = [
+  {
+    code: '24 FPS',
+    title: 'Cinéma',
+    text: 'Le sens du détail, le rythme et les histoires qui restent.',
+    image: cinemaImage,
+    alt: 'Caméra de cinéma',
+  },
+  {
+    code: 'NEW GAME',
+    title: 'Jeu vidéo',
+    text: 'Explorer des mondes, comprendre leurs règles, relever le défi.',
+    image: gameImage,
+    alt: 'Manette de jeu vidéo',
+  },
+  {
+    code: '6 CORDES',
+    title: 'Guitare',
+    text: 'Chercher le bon accord. Écouter, répéter, trouver le rythme.',
+    image: guitarImage,
+    alt: 'Guitare',
+  },
+];
+
+const Hobbies = () => (
+  <section className="section passions" id="passions">
+    <div className="wrap">
+      <p className="eyebrow">Passions</p>
+      <h2 className="section-title">Pas que des lignes de commande.</h2>
+      <p className="section-intro">Les univers qui nourrissent ma créativité.</p>
+      <div className="cards">
+        {PASSIONS.map((passion) => (
+          <article className="card" key={passion.title}>
+            <div className="card-media">
+              <img src={passion.image} alt={passion.alt} loading="lazy" />
+              <span className="card-badge">{passion.code}</span>
+            </div>
+            <div className="card-body">
+              <span className="passion-code">{passion.code}</span>
+              <h3>{passion.title}</h3>
+              <p>{passion.text}</p>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+);
 
 export default Hobbies;

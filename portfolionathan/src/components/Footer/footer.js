@@ -1,41 +1,41 @@
 import React from 'react';
-import './footer.css';
 import { Link } from 'react-router-dom';
+import { LINKS } from '../../data/content';
 
-const Footer = () => {
-    return (
-        <footer className="footer">
-             <link href='https://fonts.googleapis.com/css?family=Handjet' rel='stylesheet'></link>
-              <link href='https://fonts.googleapis.com/css?family=Inknut Antiqua' rel='stylesheet'></link>
-             <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.6.3/css/all.css" integrity="sha384-UHRtZLI+pbxtHCWp1t77Bi1L4ZtiqrqD80Kn4Z8NTSRyMA2Fd33n5dQ8lWUE00s/" crossorigin="anonymous"></link>
-            <div className="footerMenu">
-                <div className="grilleReseau">
-                    <div className="message">
-                        <p>
-                            Feel Free to contact me.
-                            <br />
-                            <br />
-                            I’m actually looking for an Apprenticeship
-                        </p>
-                    </div>
-                    <div className="listeLogo">
-                        <div className="github"><a href="https://github.com/sainth-nathan-ahoussi"><i class="fab fa-github icon"></i></a></div>
-                        <div className="twitter"><a href="https://youtube.com/@parolesprogrammees?si=7YOQDvIviRPCkua8"><i class="fab fa-youtube icon"></i></a></div>
-                        <div className="linkedin"><a href="https://www.linkedin.com/in/sainth-nathan-ahoussi"><i class="fab fa-linkedin-in icon"></i></a></div>
-                        <div className="linkedin"><a href="https://www.paypal.me/AhoussiNathan"><i class="fab fa-paypal icon"></i></a></div>
-                    </div>
-                </div>
-                <div className="grillefooterMenu">
-                    <div className="Pres"><a href="/mainPage#presentation-section"><span className="highlight">Who I am ?</span></a></div>
-                    <div className="Proj"><Link to="/projects">My Projects</Link></div>
-                    <div className="Exp"><a href="/mainPage#experience-section">My Experiences</a></div>
-                    <div className="Proj"><Link to="">My Certifications</Link></div>
-                </div>
-            </div>
-
-            <p>2026 - Sainth-Nathan Ahoussi’s Developer Portfolio. France © All rights reserved. Private policy.</p>
-        </footer>
-    );
-};
+const Footer = () => (
+  <footer className="footer">
+    <div className="wrap">
+      <div className="footer-grid">
+        <div>
+          <p className="footer-signature">Data. Intelligence. Intention.</p>
+          <h2>Restons en contact.</h2>
+          <p>
+            Alternance Data ou IA dès janvier 2027, 12 ou 24 mois en Île-de-France.
+            Le plus simple : un e-mail, un message LinkedIn, ou mon CV en un clic.
+          </p>
+          <div className="footer-links">
+            <a href={LINKS.linkedin} target="_blank" rel="noreferrer">LinkedIn</a>
+            <a href={LINKS.github} target="_blank" rel="noreferrer">GitHub</a>
+            <a href={'mailto:' + LINKS.email}>Email</a>
+            <a href={LINKS.cv} download>CV PDF</a>
+          </div>
+        </div>
+        <div className="cv-box">
+          <h3>Mon CV, en un clic</h3>
+          <p>Le PDF à jour, avec disponibilité, rythme d'alternance et compétences prouvées.</p>
+          <a className="btn btn-primary" href={LINKS.cv} download>Télécharger mon CV</a>
+        </div>
+      </div>
+      <div className="footer-bottom">
+        <span>© 2027 AHOUSSI Sainth-Nathan · Tous droits réservés.</span>
+        <span>
+          <Link to="/mentions-legales">Mentions légales</Link>
+          {' · '}
+          <a href="#accueil">Retour en haut ↑</a>
+        </span>
+      </div>
+    </div>
+  </footer>
+);
 
 export default Footer;

@@ -1,61 +1,70 @@
-import React from 'react';
-import { BrowserRouter as Router, Route, Routes } from 'react-router-dom';
+import React, { useEffect } from 'react';
+import { BrowserRouter as Router, Route, Routes, useLocation } from 'react-router-dom';
 import Marquee from './components/Marquee/Marquee';
 import Header from './components/Header/header';
-import Parcours from './components/Parcours/parcours';
+import Hero from './components/Hero/Hero';
 import Presentation from './components/Presentation/presentation';
 import Skillset from './components/Skillset/skillset';
-import Toolbox from './components/Toolbox/toolbox';
-import Langues from './components/Langues/langues';
+import FeaturedProjects from './components/Projects/FeaturedProjects';
+import Certifications from './components/Certifications/Certification';
 import Experience from './components/Experience/experience';
-import Newsletter from './components/Newsletter/newsletter';
 import Hobbies from './components/Hobbies/hobbies';
 import Contact from './components/Contact/Contact';
-import Donation from './components/Donation/Donation';
 import Footer from './components/Footer/footer';
 import Projects from './components/Projects/Projects';
-import Certifications from './components/Certifications/Certification' ;
+import LegalMentions from './components/MentionsLégales/LegalMentions';
+import { LINKS } from './data/content';
+
+const ScrollToHash = () => {
+  const { pathname, hash } = useLocation();
+  useEffect(() => {
+    if (hash) {
+      const target = document.querySelector(hash);
+      if (target) target.scrollIntoView();
+    } else {
+      window.scrollTo(0, 0);
+    }
+  }, [pathname, hash]);
+  return null;
+};
+
+const Home = () => (
+  <>
+    <Hero />
+    <Presentation />
+    <Skillset />
+    <FeaturedProjects />
+    <Certifications />
+    <Experience />
+    <Hobbies />
+    <Contact />
+  </>
+);
+
+const MobileBar = () => (
+  <div className="mobile-bar">
+    <a className="bar-cv" href={LINKS.cv} download>CV PDF</a>
+    <a className="bar-contact" href="/#contact">Me contacter</a>
+  </div>
+);
 
 function App() {
-    return (
-        <Router>
-            <Marquee />
-            <Header />
-            <Routes>
-                {/* Main Home Route */}
-                <Route path="/" element={
-                    <>
-                        <Parcours />
-                        <Presentation />
-                        <Skillset />
-                        <Toolbox />
-                        <Langues />
-                        <Experience />
-                        <Newsletter />
-                        <Hobbies />
-                        <Contact />   
-                    </>
-                } />
-
-                {/* Projects Page Route */}
-                <Route path="/projects" element={
-                    <>
-                        <Projects />
-                        <Donation />
-                    </>
-                } />
-
-                  {/* Projects Page Route */}
-                {/* <Route path="/Certifications" element={
-                    <>
-                        <Certifications />
-                    </>
-                } /> */}
-                
-            </Routes>
-            <Footer />
-        </Router>
-    );
+  return (
+    <Router>
+      <ScrollToHash />
+      <Marquee />
+      <Header />
+      <main>
+        <Routes>
+          <Route path="/" element={<Home />} />
+          <Route path="/projects" element={<div className="projects-page"><Projects /></div>} />
+          <Route path="/mentions-legales" element={<div className="wrap legal-page"><LegalMentions /></div>} />
+        </Routes>
+      </main>
+      <Footer />
+      <MobileBar />
+    </Router>
+  );
 }
 
 export default App;

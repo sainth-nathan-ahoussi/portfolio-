@@ -1,45 +1,34 @@
 import React from 'react';
-import './skillset.css';
+import { SKILLS } from '../../data/content';
 
-const Skillset = () => {
-    return (
-        <section className="skillset">
-            <h4>Soft Skills</h4>
-            <h6>The following skills reflect the expertise and know-how developed throughout my professional and academic journey, covering various areas essential to the success of my missions.</h6>
-            <div className="skills-container">
-                <div className="column">
-                    <h5>Cognitive Skills</h5>
-                    <p>Critical Thinking</p>
-                    <p>Curiosity</p>
-                    <p>Problem Solving</p>
-                    <p>Decision Making</p>
-                    <p>Strong Comprehension</p>
-                    <p>Organized</p>
-                    <p>Attention to Detail</p>
-                </div>
-                <div className="column">
-                    <h5>Interpersonal Skills</h5>
-                    <p>Teamwork</p>
-                    <p>Communication</p>
-                    <p>Active Listening</p>
-                    <p>Conflict Management</p>
-                    <p>Technical Collaboration</p>
-                    <p>Technical Vulgarization </p>
-                    <p>Constructive Feedback</p>
-                </div>
-                <div className="column_bis">
-                    <h5>Personal / Behavioral Skills</h5>
-                    <p>Perseverance</p>
-                    <p>Autonomy</p>
-                    <p>Adaptability</p>
-                    <p>Strong Tenacity</p>
-                    <p>Multitasking</p>
-                    <p>Stress Management</p>
-                    <p>Technology Monitoring</p>
-                </div>
-            </div>
-        </section>
-    );
-};
+const Row = ({ items, offset, reverse }) => (
+  <div className={reverse ? 'skill-row reverse' : 'skill-row'}>
+    <div className="skill-track">
+      {[0, 1].map((copy) => (
+        <React.Fragment key={copy}>
+          {items.map((skill, i) => (
+            <span className="chip" key={skill} aria-hidden={copy === 1}>
+              <i>{String(offset + i + 1).padStart(2, '0')}</i>{skill}
+            </span>
+          ))}
+        </React.Fragment>
+      ))}
+    </div>
+  </div>
+);
+
+const Skillset = () => (
+  <section className="section skills" id="stack">
+    <div className="wrap">
+      <p className="eyebrow">Stack technique</p>
+      <h2 className="section-title">Skills</h2>
+      <p className="section-intro">Les outils que j'utilise vraiment, prouvés par mes stages et mes projets.</p>
+    </div>
+    <div className="skill-rows">
+      <Row items={SKILLS.slice(0, 6)} offset={0} />
+      <Row items={SKILLS.slice(6)} offset={6} reverse />
+    </div>
+  </section>
+);
 
 export default Skillset;

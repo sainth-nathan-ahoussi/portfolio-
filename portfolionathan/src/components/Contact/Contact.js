@@ -1,160 +1,103 @@
 import React, { useState } from 'react';
 import emailjs from '@emailjs/browser';
 import { toast, Toaster } from 'react-hot-toast';
-import './contact.css';
+import { LINKS } from '../../data/content';
 
 const Contact = () => {
-    const [formData, setFormData] = useState({
-        name: '',
-        email: '',
-        message: '',
-        terms: false
-    });
-    const [isSubmitting, setIsSubmitting] = useState(false);
+  const [formData, setFormData] = useState({ name: '', email: '', message: '', terms: false });
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
-    const handleChange = (e) => {
-        const { id, value } = e.target;
-        setFormData(prev => ({
-            ...prev,
-            [id]: value
-        }));
-    };
-    
+  const handleChange = (e) => {
+    const { id, value, type, checked } = e.target;
+    setFormData((prev) => ({ ...prev, [id]: type === 'checkbox' ? checked : value }));
+  };
 
-    const handleSubmit = async (e) => {
-        e.preventDefault();
-        
-        if (!formData.terms) {
-            toast.error('Please accept the terms and conditions');
-            return;
-        }
-    
-        
-        const isValidName = /^[a-zA-Z\s]+$/.test(formData.name);
-        const isValidEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email);
-        const isValidMessage = /^[a-zA-Z0-9\s,.!?]*$/.test(formData.message); 
-    
-        if (!isValidName) {
-            toast.error('Name contains invalid characters.');
-            return;
-        }
-        if (!isValidEmail) {
-            toast.error('Invalid email address.');
-            return;
-        }
-        if (!isValidMessage) {
-            toast.error('Message contains invalid characters.');
-            return;
-        }
-    
-        setIsSubmitting(true);
-    
-        try {
-            const sanitizeInput = (input) => {
-                const div = document.createElement('div');
-                div.textContent = input;
-                return div.innerHTML;
-            };        
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    if (!formData.terms) {
+      toast.error("Merci d'accepter l'utilisation de vos coordonnées pour vous répondre.");
+      return;
+    }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email)) {
+      toast.error('Adresse e-mail invalide.');
+      return;
+    }
+    setIsSubmitting(true);
+    try {
+      const sanitizeInput = (input) => {
+        const div = document.createElement('div');
+        div.textContent = input;
+        return div.innerHTML;
+      };
+      const result = await emailjs.send(
+        'service_jsic5tt',
+        'template_zolbltq',
+        {
+          from_name: sanitizeInput(formData.name),
+          from_email: sanitizeInput(formData.email),
+          message: sanitizeInput(formData.message),
+        },
+        'iSvNEhvqXQOSUEgxW'
+      );
+      if (result.text === 'OK') {
+        toast.success('Message envoyé, merci. Je vous réponds vite.');
+        setFormData({ name: '', email: '', message: '', terms: false });
+      }
+    } catch (error) {
+      toast.error("L'envoi a échoué. Écrivez-moi directement par e-mail.");
+      console.error('EmailJS Error:', error);
+    } finally {
+      setIsSubmitting(false);
+    }
+  };
 
-            const sanitizedData = {
-                name: sanitizeInput(formData.name),
-                email: sanitizeInput(formData.email),
-                message: sanitizeInput(formData.message),
-            };
-            
-            const result = await emailjs.send(
-                'service_jsic5tt',
-                'template_zolbltq',
-                {
-                    from_name: sanitizedData.name,
-                    from_email: sanitizedData.email,
-                    message: sanitizedData.message,
-                },
-                'iSvNEhvqXQOSUEgxW'
-            );
-            
-    
-            if (result.text === 'OK') {
-                toast.success('Your message was sent successfully!');
-                setFormData({
-                    name: '',
-                    email: '',
-                    message: '',
-                    terms: false
-                });
-            }
-        } catch (error) {
-            toast.error('Failed to send message. Please try again.');
-            console.error('EmailJS Error:', error);
-        } finally {
-            setIsSubmitting(false);
-        }
-    };
-
-
-    
-
-    return (
-        <div className="contact-container">
+  return (
+    <section className="section" id="contact">
+      <div className="wrap">
+        <p className="eyebrow">Contact</p>
+        <h2 className="section-title">Et si on construisait la suite ensemble ?</h2>
+        <div className="contact-grid">
+          <div>
+            <p className="section-intro" style={{ marginTop: 0 }}>
+              Une alternance Data ou IA dès janvier 2027 ? 12 ou 24 mois en Île-de-France.
+              Parlons du poste, de vos données et de ce que je peux y construire.
+            </p>
+            <div className="direct">
+              <a href={'mailto:' + LINKS.email}>E-mail <span>{LINKS.email}</span></a>
+              <a href={LINKS.linkedin} target="_blank" rel="noreferrer">LinkedIn <span>sainth-nathan-ahoussi</span></a>
+              <a href={LINKS.github} target="_blank" rel="noreferrer">GitHub <span>sainth-nathan-ahoussi</span></a>
+              <a href={LINKS.cv} download>CV PDF <span>Télécharger</span></a>
+            </div>
+          </div>
+          <form className="form" onSubmit={handleSubmit}>
             <Toaster position="top-right" />
-            <div className="contact-form">
-                <h2>Contact Me</h2>
-                <br />
-                <form onSubmit={handleSubmit}>
-                    <div className="form-group">
-                        <label htmlFor="name">Your Name : </label>
-                        <input
-                            type="text"
-                            id="name"
-                            value={formData.name}
-                            onChange={handleChange}
-                            placeholder="Enter your name"
-                            maxLength={50}
-                            required
-                        />
-                    </div>
-                    <div className="form-group">
-                        <label htmlFor="email">Email :</label>
-                        <input
-                            type="email"
-                            id="email"
-                            value={formData.email}
-                            onChange={handleChange}
-                            placeholder="Enter your email address"
-                            required
-                        />
-                    </div>
-                    <div className="form-group">
-                        <label htmlFor="message">Message :</label>
-                        <textarea
-                            id="message"
-                            value={formData.message}
-                            onChange={handleChange}
-                            placeholder="Your message"
-                            maxLength={500}
-                            rows={10}
-                            required
-                        ></textarea>
-                    </div>
-                    <button type="submit" disabled={isSubmitting}>
-                        {isSubmitting ? 'Sending...' : 'SEND'}
-                    </button>
-                </form>
-            </div>
-            <div className="contact-info">
-                <h3>Where I'm at:</h3>
-                <p>Orsay 91400<br />France, Ile-de-France</p>
-                <h3>What I can do For you:</h3>
-                <ul>
-                    <li>Build Websites / Application</li>
-                    <li>Programing Algorithms</li>
-                    <li>English Traduction</li>
-                    <li>Filming and Editing</li>
-                    <li>Pcs Installation and Configuration</li>
-                </ul>
-            </div>
+            <label htmlFor="name">
+              Nom
+              <input type="text" id="name" value={formData.name} onChange={handleChange}
+                placeholder="Votre nom" maxLength={80} autoComplete="name" required />
+            </label>
+            <label htmlFor="email">
+              Email
+              <input type="email" id="email" value={formData.email} onChange={handleChange}
+                placeholder="vous@entreprise.fr" autoComplete="email" required />
+            </label>
+            <label htmlFor="message">
+              Message
+              <textarea id="message" value={formData.message} onChange={handleChange}
+                placeholder="Bonjour, nous cherchons un alternant…" maxLength={2000} required />
+            </label>
+            <label className="consent" htmlFor="terms">
+              <input type="checkbox" id="terms" checked={formData.terms} onChange={handleChange} />
+              <span>J'accepte que mes coordonnées servent uniquement à répondre à ce message.</span>
+            </label>
+            <button className="btn btn-primary" type="submit" disabled={isSubmitting}>
+              {isSubmitting ? 'Envoi en cours…' : 'Me contacter par email >'}
+            </button>
+          </form>
         </div>
-    );
+      </div>
+    </section>
+  );
 };
 
 export default Contact;
