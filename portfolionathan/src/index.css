@@ -422,3 +422,48 @@ h1,h2{font-family:var(--serif);font-weight:500;line-height:1.02;margin:0}
 @media (prefers-reduced-motion:reduce){
   .bg-music-note.is-playing{animation:none}
 }
+
+/* Correctifs mobile : aucun débordement horizontal, hero et footer */
+@media (max-width:980px){
+  html,body{overflow-x:clip}
+  body{max-width:100%}
+  .wrap{min-width:0}
+  .hero-grid,.about-grid,.contact-grid,.footer-grid,.job{grid-template-columns:minmax(0,1fr)}
+  .cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .hero-grid>*,.about-grid>*,.contact-grid>*,.footer-grid>*,.cards>*,.job>*,
+  .direct a,.cv-row>*,.latent-label span,.footer-bottom>*{min-width:0}
+  .marquee,.music-strip,.skill-row{max-width:100%}
+  .latent-label{flex-wrap:wrap}
+  .direct a{max-width:100%;flex-wrap:wrap;overflow-wrap:anywhere}
+  .cv-file{min-width:0;max-width:100%}
+  .footer{overflow:hidden}
+  img,svg,canvas{max-width:100%}
+}
+@media (max-width:640px){
+  .cards{grid-template-columns:minmax(0,1fr)}
+  .hero-grid{padding:172px 0 30px}
+  .hero h1{font-size:clamp(2.9rem,13vw,3.4rem)}
+  .hero-meta span{overflow-wrap:anywhere}
+  .latent{padding:22px 2px}
+  .latent-label{font-size:.7rem;gap:6px 10px}
+  .section-title{font-size:clamp(2rem,10.5vw,2.6rem)}
+  .about-text .section-title,.projects-section .section-title{font-size:clamp(1.95rem,10vw,2.5rem)}
+  .passions-title{font-size:clamp(1.95rem,10vw,2.5rem)}
+  .motif-big{font-size:clamp(2rem,11vw,2.6rem)}
+  .wave-row{max-width:100%;overflow:hidden}
+  .cert-cover-image .cover-top{max-width:calc(100% - 36px);overflow-wrap:anywhere}
+  .footer{padding:64px 0 40px}
+  .footer-grid{gap:34px}
+  .footer h2{font-size:clamp(2.1rem,10.5vw,2.6rem)}
+  .footer-signature{letter-spacing:.14em;overflow-wrap:anywhere}
+  .footer-socials{gap:12px}
+  .footer-socials a{width:52px;height:52px}
+  .cv-box{padding:28px 22px}
+  .cv-row{align-items:stretch}
+  .cv-file{width:100%}
+  .footer-legal{gap:16px 24px;justify-content:center;text-align:center;margin-top:48px}
+  .footer-bottom{flex-direction:column;align-items:center;text-align:center;gap:10px;margin-top:30px}
+  .footer-copy{overflow-wrap:anywhere}
+  .mobile-bar a{min-width:0;padding:16px 8px;font-size:.95rem}
+  .bg-music{max-width:calc(100% - 28px)}
+}
