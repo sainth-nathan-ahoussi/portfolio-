@@ -8,7 +8,7 @@ const Presentation = () => (
         <img src={portrait} alt="Portrait de Sainth-Nathan Ahoussi" loading="lazy" />
       </div>
       <div className="about-text">
-        <h2 className="section-title">Derrière les données, il y a toujours une idée.</h2>
+        <h2 className="section-title two-lines"><span>Derrière les données,</span><span>il y a toujours une idée.</span></h2>
         <p>
           En <strong>M1 IA et Big Data à l'ETNA</strong>, après un BUT Informatique à Paris-Saclay,
           je relie développement, donnée et intelligence artificielle. Mon fil conducteur :

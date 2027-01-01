@@ -52,9 +52,9 @@ const DashboardVisual = () => (
 );
 
 const FeaturedProjects = () => (
-  <section className="section" id="projets">
+  <section className="section projects-section" id="projets">
     <div className="wrap">
-      <h2 className="section-title">Moins de promesses. Plus de concret.</h2>
+      <h2 className="section-title two-lines"><span>Moins de promesses.</span><span>Plus de concret.</span></h2>
       <p className="section-intro">
         Trois explorations entre vision par ordinateur, analyse et données connectées.
       </p>

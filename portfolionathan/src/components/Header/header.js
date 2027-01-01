@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { useLocation } from 'react-router-dom';
+import logoNa from '../../Images/logo-na.png';
 
 const NAV = [
   ['À propos', '/#a-propos'],
@@ -15,7 +16,7 @@ const Header = () => {
   return (
     <header className={pathname === '/' ? 'header' : 'header header-solid'}>
       <div className="wrap header-inner">
-        <a className="logo" href="/" aria-label="Sainth-Nathan Ahoussi, accueil">N<em>A</em></a>
+        <a className="logo" href="/" aria-label="Sainth-Nathan Ahoussi, accueil"><img src={logoNa} alt="" /></a>
         <button
           className="burger"
           type="button"
