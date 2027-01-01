@@ -54,7 +54,6 @@ const Contact = () => {
   return (
     <section className="section" id="contact">
       <div className="wrap">
-        <p className="eyebrow">Contact</p>
         <h2 className="section-title">Et si on construisait la suite ensemble ?</h2>
         <div className="contact-grid">
           <div>

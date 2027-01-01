@@ -11,7 +11,6 @@ const Certifications = () => {
   return (
     <section className="section" id="certificats" style={{ paddingTop: 0 }}>
       <div className="wrap">
-        <p className="eyebrow">Certifications</p>
         <h2 className="section-title">Certificats</h2>
         <p className="section-intro">
           Mes certifications Anthropic et mon TOEIC, vérifiables en ligne.

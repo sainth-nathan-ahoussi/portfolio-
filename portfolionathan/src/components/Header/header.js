@@ -1,22 +1,21 @@
 import React, { useState } from 'react';
-import { LINKS } from '../../data/content';
+import { useLocation } from 'react-router-dom';
 
 const NAV = [
   ['À propos', '/#a-propos'],
   ['Stack', '/#stack'],
   ['Projets', '/#projets'],
-  ['Certificats', '/#certificats'],
   ['Parcours', '/#parcours'],
-  ['Passions', '/#passions'],
   ['Contact', '/#contact'],
 ];
 
 const Header = () => {
   const [open, setOpen] = useState(false);
+  const { pathname } = useLocation();
   return (
-    <header className="header">
+    <header className={pathname === '/' ? 'header' : 'header header-solid'}>
       <div className="wrap header-inner">
-        <a className="logo" href="/" aria-label="Sainth-Nathan Ahoussi, accueil">S<em>N</em></a>
+        <a className="logo" href="/" aria-label="Sainth-Nathan Ahoussi, accueil">N<em>A</em></a>
         <button
           className="burger"
           type="button"
@@ -30,7 +29,7 @@ const Header = () => {
           {NAV.map(([label, href]) => (
             <a key={href} href={href} onClick={() => setOpen(false)}>{label}</a>
           ))}
-          <a className="btn btn-primary" href={LINKS.cv} download onClick={() => setOpen(false)}>CV PDF</a>
+          <a className="btn btn-contact" href="/#contact" onClick={() => setOpen(false)}>Me contacter</a>
         </nav>
       </div>
     </header>

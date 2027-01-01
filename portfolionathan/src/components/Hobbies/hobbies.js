@@ -30,7 +30,6 @@ const PASSIONS = [
 const Hobbies = () => (
   <section className="section passions" id="passions">
     <div className="wrap">
-      <p className="eyebrow">Passions</p>
       <h2 className="section-title">Pas que des lignes de commande.</h2>
       <p className="section-intro">Les univers qui nourrissent ma créativité.</p>
       <div className="cards">

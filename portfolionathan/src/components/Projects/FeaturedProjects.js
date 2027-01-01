@@ -1,9 +1,8 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { LINKS } from '../../data/content';
-import bridgeImage from '../../Images/Projets/magicCards.avif';
-import analyticsImage from '../../Images/Projets/todolist.png';
-import sparqlImage from '../../Images/Projets/knowledge.jpg';
+import bridgeImage from '../../Images/Projets/BridgeBlog.jpg';
+import sparqlImage from '../../Images/Projets/Church.jpg';
 
 const PROJECTS = [
   {
@@ -15,7 +14,7 @@ const PROJECTS = [
     metric: '77 classes',
     metricLabel: 'cartes et enchères configurées',
     image: bridgeImage,
-    alt: 'Cartes à jouer, projet Bridge_IA de reconnaissance visuelle',
+    alt: 'Cartes de bridge, projet Bridge_IA de reconnaissance visuelle',
   },
   {
     tag: '02 / Data analytics',
@@ -25,8 +24,8 @@ const PROJECTS = [
     stack: 'Power BI · DAX · Power Query',
     metric: '10 axes',
     metricLabel: "d'analyse documentés",
-    image: analyticsImage,
-    alt: 'Suivi de candidatures, projet Alternance Analytics',
+    dashboard: true,
+    alt: 'Tableau de bord Power BI du suivi de candidatures',
   },
   {
     tag: '03 / Knowledge graph',
@@ -37,23 +36,33 @@ const PROJECTS = [
     metric: '4 requêtes',
     metricLabel: "de la liaison à l'agrégation",
     image: sparqlImage,
-    alt: 'Graphe de connaissances, projet Exploration SPARQL',
+    alt: 'Église, graphe patrimonial du projet Web Sémantique et Exploration SPARQL',
   },
 ];
+
+const DashboardVisual = () => (
+  <svg className="dashboard-visual" viewBox="0 0 480 190" role="img" aria-label="Tableau de bord Power BI du suivi de candidatures">
+    <rect width="480" height="190" fill="#dfe7f2" />
+    <text x="18" y="28" className="dashboard-label">CANDIDATURES / ANALYTICS</text>
+    {[34,58,82,104,44,68,96,40].map((h,i)=>(
+      <rect key={i} x={52+i*48} y={160-h} width="24" height={h} fill="#3d4a63" />
+    ))}
+    <line x1="36" y1="160" x2="444" y2="160" stroke="#3d4a63" strokeWidth="2" />
+  </svg>
+);
 
 const FeaturedProjects = () => (
   <section className="section" id="projets">
     <div className="wrap">
-      <p className="eyebrow">Projets phares</p>
       <h2 className="section-title">Moins de promesses. Plus de concret.</h2>
       <p className="section-intro">
         Trois explorations entre vision par ordinateur, analyse et données connectées.
       </p>
-      <div className="cards">
+      <div className="cards project-cards">
         {PROJECTS.map((project) => (
-          <article className="card" key={project.title}>
+          <article className="card project-card" key={project.title}>
             <div className="card-media">
-              <img src={project.image} alt={project.alt} loading="lazy" />
+              {project.dashboard ? <DashboardVisual /> : <img src={project.image} alt={project.alt} loading="lazy" />}
               <span className="card-badge">{project.badge}</span>
             </div>
             <div className="card-body">
