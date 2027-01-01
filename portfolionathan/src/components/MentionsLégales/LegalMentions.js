@@ -7,10 +7,10 @@ const LegalMentions = () => {
 
             <h2>Éditeur du site</h2>
             <p>
-                Nom : Ahoussi Nathan<br />
+                Nom : Ahoussi Sainth-Nathan<br />
                 Statut : Étudiant<br />
-                Email : <a href="mailto:nathanahoussi502@gmail.com">nathanahoussi502@gmail.com</a><br />
-                Adresse : 2 rue du Languedoc 91300 MASSY
+                Email : <a href="mailto:nathanahoussi502@gmail.com">ahouss_s@etna-alternance.net</a><br />
+                Adresse : 91400 ORSAY
             </p>
 
             <h2>Hébergeur du site</h2>

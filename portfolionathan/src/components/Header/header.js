@@ -7,7 +7,6 @@ const NAV = [
   ['Stack', '/#stack'],
   ['Projets', '/#projets'],
   ['Parcours', '/#parcours'],
-  ['Contact', '/#contact'],
 ];
 
 const Header = () => {

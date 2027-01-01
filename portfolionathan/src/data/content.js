@@ -2,7 +2,7 @@ export const LINKS = {
   email: 'ahouss_s@etna-alternance.net',
   linkedin: 'https://www.linkedin.com/in/sainth-nathan-ahoussi/',
   github: 'https://github.com/sainth-nathan-ahoussi',
-  cv: '/CurriculumVitae_Alternance_AHOUSSI.pdf',
+  cv: '/CV_Alternance_AHOUSSI.pdf',
 };
 
 export const SKILLS = [
