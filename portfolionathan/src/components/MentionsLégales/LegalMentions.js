@@ -1,5 +1,4 @@
 import React from 'react';
-import './mentionslegale.css';
 
 const LegalMentions = () => {
     return (

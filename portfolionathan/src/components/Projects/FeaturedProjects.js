@@ -1,5 +1,4 @@
 import React from 'react';
-import { Link } from 'react-router-dom';
 import { LINKS } from '../../data/content';
 import bridgeImage from '../../Images/Projets/BridgeBlog.jpg';
 import sparqlImage from '../../Images/Projets/Church.jpg';
@@ -81,9 +80,6 @@ const FeaturedProjects = () => (
           </article>
         ))}
       </div>
-      <p style={{ marginTop: 36 }}>
-        <Link className="btn btn-dark" to="/projects">Tous mes projets</Link>
-      </p>
     </div>
   </section>
 );

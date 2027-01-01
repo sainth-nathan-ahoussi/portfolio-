@@ -11,7 +11,6 @@ import Experience from './components/Experience/experience';
 import Hobbies from './components/Hobbies/hobbies';
 import Contact from './components/Contact/Contact';
 import Footer from './components/Footer/footer';
-import Projects from './components/Projects/Projects';
 import LegalMentions from './components/MentionsLégales/LegalMentions';
 import BackgroundMusic from './components/BackgroundMusic';
 import { LINKS } from './data/content';
@@ -58,7 +57,6 @@ function App() {
       <main>
         <Routes>
           <Route path="/" element={<Home />} />
-          <Route path="/projects" element={<div className="projects-page"><Projects /></div>} />
           <Route path="/mentions-legales" element={<div className="wrap legal-page"><LegalMentions /></div>} />
         </Routes>
       </main>
