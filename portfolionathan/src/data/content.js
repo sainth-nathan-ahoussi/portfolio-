@@ -88,15 +88,15 @@ export const EXPERIENCE = [
     ],
   },
   {
-    period: '2026',
-    months: 'EN COURS',
-    company: 'Formation',
-    role: 'ETNA · Paris-Saclay',
-    place: 'Ivry-sur-Seine · Orsay',
+    period: '2019',
+    months: 'JANVIER — AVRIL',
+    company: 'INFOTECH',
+    role: 'Assistant informatique · Stage',
+    place: 'Mayotte',
     points: [
-      'Master IA & Big Data — M1 (Bac+4) à l\u2019ETNA, 2026-2028, en cours.',
-      'BUT Informatique — Université Paris-Saclay, IUT d\u2019Orsay, diplôme obtenu.',
-      'Alternance dès janvier 2027 — 1 vendredi sur 3 à l\u2019école + 33 h d\u2019e-learning.',
+      'Accueil, conseil et assistance aux clients, traitement des demandes techniques avec patience et professionnalisme.',
+      'Programmation de rendez-vous, gestion et numérisation des dossiers, réduction du temps de traitement administratif.',
+      'Diagnostic et réparation de matériels électroniques : résolution de pannes, maintenance, collaboration avec fournisseurs et clients pour le suivi.',
     ],
   },
 ];

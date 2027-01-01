@@ -60,7 +60,7 @@ const FeaturedProjects = () => (
       </p>
       <div className="cards project-cards">
         {PROJECTS.map((project) => (
-          <article className="card project-card" key={project.title}>
+          <article className="card featured-project" key={project.title}>
             <div className="card-media">
               {project.dashboard ? <DashboardVisual /> : <img src={project.image} alt={project.alt} loading="lazy" />}
               <span className="card-badge">{project.badge}</span>

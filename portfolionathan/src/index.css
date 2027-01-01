@@ -344,3 +344,49 @@ h1,h2{font-family:var(--serif);font-weight:500;line-height:1.02;margin:0}
   .music-track{animation:none}
   .reveal-ready .reveal{opacity:1;transform:none;transition:none}
 }
+
+/* Corrections retour visuel v4 */
+.nav a.btn-contact{background:#fff;color:#1d4ed8}
+.nav a.btn-contact:hover{background:#dbe9ff;color:#173a8f}
+.music-strip{padding:0 0 8px;margin-top:-56px}
+.music-phrase{align-items:center;gap:64px;padding-right:64px}
+.music-note,.music-note.n1,.music-note.n2,.music-note.n3{font-size:4.6rem;transform:none;line-height:1}
+.experience-section{padding-top:8px}
+.featured-project{background:transparent;box-shadow:none;border-radius:0;color:var(--ink)}
+.featured-project:hover{transform:none;box-shadow:none}
+.featured-project .card-media{aspect-ratio:16/8;background:#dde5f0}
+.featured-project .card-badge{background:rgba(255,255,255,.92);color:#101828;padding:7px 12px;left:20px;top:18px}
+.featured-project .card-body{padding:30px 24px 8px;gap:14px;background:transparent}
+.featured-project p{color:#33415e}
+.featured-project .card-metric span{color:#33415e}
+.timeline{margin-top:56px}
+.timeline-snake{width:240px}
+.job{grid-template-columns:1fr 240px 1fr;padding:52px 0;align-items:center}
+.job-card{max-width:520px;justify-self:end;margin-right:36px;background:rgba(255,255,255,.6)}
+.job-right .job-card{justify-self:start;margin:0 0 0 36px}
+.job-node{transform:translateX(-40px);background:#fff}
+.job-right .job-node{transform:translateX(40px)}
+.job-when{padding-left:72px;align-self:center}
+.job-right .job-when{padding:0 72px 0 0}
+.job-when b{margin-bottom:2px;line-height:1}
+.job-when span{display:block;font-family:var(--mono);font-size:.8rem;letter-spacing:.12em;color:var(--royal-2);text-transform:uppercase}
+.job h3{font-size:2.9rem;line-height:1.05}
+.job-role{font-size:1.22rem;font-weight:700;color:var(--ink);margin-top:10px}
+.job-place{font-size:.95rem;margin-top:6px;color:#33415e}
+.job-missions{margin-top:22px;display:grid;gap:14px}
+.job-missions p{margin:0;font-size:.95rem;line-height:1.65;color:#33415e}
+@media (max-width:980px){
+  .job{grid-template-columns:1fr;padding:34px 0 34px 110px}
+  .job-card,.job-right .job-card{justify-self:stretch;max-width:none;margin:0}
+  .job-when,.job-right .job-when{padding:0}
+  .job-node,.job-right .job-node{transform:none;left:26px}
+  .timeline-snake{left:34px;width:90px}
+}
+@media (max-width:640px){
+  .music-strip{margin-top:-40px}
+  .music-note,.music-note.n1,.music-note.n2,.music-note.n3{font-size:3.2rem}
+  .music-phrase{gap:40px;padding-right:40px}
+  .job{padding-left:84px}
+  .job-node,.job-right .job-node{left:12px}
+  .job h3{font-size:2.3rem}
+}

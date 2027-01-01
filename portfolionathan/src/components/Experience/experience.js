@@ -17,28 +17,35 @@ const MusicStrip = () => (
   </div>
 );
 
+const SNAKE_PATH =
+  'M160 0 V110 C160 175 80 175 80 240 V430 C80 495 160 495 160 560 V750 C160 815 80 815 80 880 V1070 C80 1135 140 1135 140 1200';
+
 const Snake = () => (
   <svg
     className="timeline-snake"
-    viewBox="0 0 220 1200"
+    viewBox="0 0 240 1200"
     preserveAspectRatio="none"
     aria-hidden="true"
     focusable="false"
   >
-    <defs>
-      <linearGradient id="snake-grad" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0%" stopColor="#3d82f6" />
-        <stop offset="55%" stopColor="#2456e6" />
-        <stop offset="100%" stopColor="#1d4ed8" />
-      </linearGradient>
-    </defs>
-    <path
-      d="M140 0 V120 Q140 190 70 190 Q0 190 0 260 V470 Q0 540 70 540 H150 Q220 540 220 610 V820 Q220 890 150 890 H70 Q0 890 0 960 V1120 Q0 1170 60 1170 H120"
-      fill="none"
-      stroke="url(#snake-grad)"
-      strokeWidth="20"
-      strokeLinecap="round"
-    />
+    {[
+      { color: '#3d82f6', dash: '100 200', offset: 0 },
+      { color: '#1e40c8', dash: '100 200', offset: -100 },
+      { color: '#3d82f6', dash: '100 200', offset: -200 },
+    ].map((segment) => (
+      <path
+        key={segment.offset}
+        d={SNAKE_PATH}
+        pathLength="300"
+        fill="none"
+        stroke={segment.color}
+        strokeWidth="18"
+        strokeLinecap="butt"
+        strokeDasharray={segment.dash}
+        strokeDashoffset={segment.offset}
+        vectorEffect="non-scaling-stroke"
+      />
+    ))}
   </svg>
 );
 
@@ -88,14 +95,14 @@ const Experience = () => {
                 <h3>{job.company}</h3>
                 <p className="job-role">{job.role}</p>
                 <p className="job-place">{job.place}</p>
-                <ul>
-                  {job.points.map((point) => <li key={point}>{point}</li>)}
-                </ul>
+                <div className="job-missions">
+                  {job.points.map((point) => <p key={point}>{point}</p>)}
+                </div>
               </div>
               <span className="job-node" aria-hidden="true">
                 {String(index + 1).padStart(2, '0')}
               </span>
-              <div className="job-when"><b>{job.period}</b>{job.months}</div>
+              <div className="job-when"><b>{job.period}</b><span>{job.months}</span></div>
             </article>
           ))}
         </div>
