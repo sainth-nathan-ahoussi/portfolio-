@@ -1,41 +1,63 @@
 import React from 'react';
-import './footer.css';
 import { Link } from 'react-router-dom';
+import { LINKS } from '../../data/content';
 
-const Footer = () => {
-    return (
-        <footer className="footer">
-             <link href='https://fonts.googleapis.com/css?family=Handjet' rel='stylesheet'></link>
-              <link href='https://fonts.googleapis.com/css?family=Inknut Antiqua' rel='stylesheet'></link>
-             <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.6.3/css/all.css" integrity="sha384-UHRtZLI+pbxtHCWp1t77Bi1L4ZtiqrqD80Kn4Z8NTSRyMA2Fd33n5dQ8lWUE00s/" crossorigin="anonymous"></link>
-            <div className="footerMenu">
-                <div className="grilleReseau">
-                    <div className="message">
-                        <p>
-                            Feel Free to contact me.
-                            <br />
-                            <br />
-                            I’m actually looking for an Apprenticeship
-                        </p>
-                    </div>
-                    <div className="listeLogo">
-                        <div className="github"><a href="https://github.com/sainth-nathan-ahoussi"><i class="fab fa-github icon"></i></a></div>
-                        <div className="twitter"><a href="https://youtube.com/@parolesprogrammees?si=7YOQDvIviRPCkua8"><i class="fab fa-youtube icon"></i></a></div>
-                        <div className="linkedin"><a href="https://www.linkedin.com/in/sainth-nathan-ahoussi"><i class="fab fa-linkedin-in icon"></i></a></div>
-                        <div className="linkedin"><a href="https://www.paypal.me/AhoussiNathan"><i class="fab fa-paypal icon"></i></a></div>
-                    </div>
-                </div>
-                <div className="grillefooterMenu">
-                    <div className="Pres"><a href="/mainPage#presentation-section"><span className="highlight">Who I am ?</span></a></div>
-                    <div className="Proj"><Link to="/projects">My Projects</Link></div>
-                    <div className="Exp"><a href="/mainPage#experience-section">My Experiences</a></div>
-                    <div className="Proj"><Link to="">My Certifications</Link></div>
-                </div>
-            </div>
+const SOCIALS = [
+  { label: 'LinkedIn', mark: 'in', href: LINKS.linkedin },
+  { label: 'GitHub', mark: 'GH', href: LINKS.github },
+  { label: 'E-mail', mark: '✉', href: 'mailto:' + LINKS.email },
+  { label: 'Kaggle', mark: 'k', href: 'https://www.kaggle.com/sainthnathanahoussi' },
+];
 
-            <p>2026 - Sainth-Nathan Ahoussi’s Developer Portfolio. France © All rights reserved. Private policy.</p>
-        </footer>
-    );
-};
+const Footer = () => (
+  <footer className="footer">
+    <div className="wrap">
+      <div className="footer-grid">
+        <div>
+          <p className="footer-signature">Data. Intelligence. Intention.</p>
+          <h2>Restons en contact.</h2>
+          <div className="footer-socials">
+            {SOCIALS.map((social) => (
+              <a
+                key={social.label}
+                href={social.href}
+                target={social.href.startsWith('http') ? '_blank' : undefined}
+                rel="noreferrer"
+                aria-label={social.label}
+                title={social.label}
+              >
+                {social.mark}
+              </a>
+            ))}
+          </div>
+          <p className="footer-availability">
+            Alternance Data ou IA dès janvier 2027,<br />
+            12 ou 24 mois en Île-de-France.
+          </p>
+        </div>
+        <div className="cv-box">
+          <h3>Mon CV, en un clic</h3>
+          <p>Le PDF à jour : disponibilité, rythme d'alternance et compétences prouvées.</p>
+          <div className="cv-row">
+            <span className="cv-file">CurriculumVitae_Alternance_AHOUSSI.pdf</span>
+            <a className="cv-download" href={LINKS.cv} download>Télécharger →</a>
+          </div>
+          <p className="cv-note">Disponible dès janvier 2027 · 12 ou 24 mois · Île-de-France</p>
+        </div>
+      </div>
+      <nav className="footer-legal" aria-label="Liens de pied de page">
+        <Link to="/mentions-legales">Mentions légales</Link>
+        <a href="/#contact">Contact</a>
+        <a href="/#projets">Projets</a>
+        <a href="/#certificats">Certificats</a>
+      </nav>
+      <div className="footer-bottom">
+        <span>Tous droits réservés.</span>
+        <span className="footer-copy">© 2027 AHOUSSI Sainth-Nathan</span>
+        <a className="footer-top" href="#accueil">Retour en haut ↑</a>
+      </div>
+    </div>
+  </footer>
+);
 
 export default Footer;

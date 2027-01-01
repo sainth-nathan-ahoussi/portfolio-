@@ -1,5 +1,24 @@
-// jest-dom adds custom jest matchers for asserting on DOM nodes.
-// allows you to do things like:
-// expect(element).toHaveTextContent(/react/i)
-// learn more: https://github.com/testing-library/jest-dom
 import '@testing-library/jest-dom';
+
+// Doubles minimaux pour les API navigateur absentes de jsdom.
+window.matchMedia = window.matchMedia || ((query) => ({
+  matches: false,
+  media: query,
+  addEventListener: () => {},
+  removeEventListener: () => {},
+}));
+window.scrollTo = window.scrollTo || (() => {});
+HTMLCanvasElement.prototype.getContext = () => new Proxy({}, {
+  get: (target, prop) => (prop in target ? target[prop] : () => {}),
+  set: () => true,
+});
+window.ResizeObserver = window.ResizeObserver || class {
+  observe() {}
+  unobserve() {}
+  disconnect() {}
+};
+window.IntersectionObserver = window.IntersectionObserver || class {
+  observe() {}
+  unobserve() {}
+  disconnect() {}
+};

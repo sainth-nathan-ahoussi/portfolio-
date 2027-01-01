@@ -1,14 +1,13 @@
 import React from 'react';
-import './Marquee.css';
 
-const Marquee = () => {
-  return (
-    <div className="marquee-container">
-      <div className="marquee-text">
-          Urgently Seeking a 2 to 3‑Year Apprenticeship in Artificial Intelligence or Cybersecurity in Paris or the Suburbs of Paris to finance my studies and gain real experiences !!
-      </div>
+const TEXT = 'Disponible dès janvier 2027 · Alternance Data & IA · 12 ou 24 mois · Île-de-France · ';
+
+const Marquee = () => (
+  <div className="marquee" aria-label="Disponible dès janvier 2027, alternance Data et IA, 12 ou 24 mois, Île-de-France">
+    <div className="marquee-track" aria-hidden="true">
+      {Array.from({ length: 8 }).map((_, i) => <span key={i}>{TEXT}</span>)}
     </div>
-  );
-};
+  </div>
+);
 
 export default Marquee;

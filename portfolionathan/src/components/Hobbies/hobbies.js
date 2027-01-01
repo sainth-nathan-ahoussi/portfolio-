@@ -1,39 +1,73 @@
 import React from 'react';
-import './hobbies.css';
-import BasketImage from '../../Images/Hobbies/basketball.png';
-import BoxeImage from '../../Images/Hobbies/Boxe.png';
-import FootImage from '../../Images/Hobbies/football.png';
-import PhotoImage from '../../Images/Hobbies/camera.png';
-import MontageImage from '../../Images/Hobbies/montage.png';
-import LanguesImage from '../../Images/Hobbies/languages.png';
-import PianoImage from '../../Images/Hobbies/piano.png';
-import GuitareImage from '../../Images/Hobbies/guitare.png';
-import Musiquemage from '../../Images/Hobbies/musique.png';
-import VoyageImage from '../../Images/Hobbies/voyage.png';
-import JeuImage from '../../Images/Hobbies/jeu.png';
-import ElectroniqueImage from '../../Images/Hobbies/electronique.png';
 
-const Hobbies = () => {
-    return (
-        <div class="hobbies">
-        <h4>Hobbies</h4>
-        <h5>Things that matter to me outside of school, these are interests that I pursue for some, and for others, they are actual activities that I engage in.</h5>
-        <div class="grilleHobbies">
-                <div class="Basket"><img src={BasketImage} /> <p>Basketball</p></div>
-                <div class="Boxe"><img src={BoxeImage} /> <p>Boxe</p></div>
-                <div class="Foot"><img src={FootImage} /> <p>Football</p></div>
-                <div class="Photo"><img src={PhotoImage} /> <p>Shooting and Filming</p></div>
-                <div class="Montage"><img src={MontageImage} /> <p>Editing</p></div>
-                <div class="Langues"><img src={LanguesImage} /> <p>Languages</p></div>
-                <div class="Piano"><img src={PianoImage} /> <p>Piano</p></div>
-                <div class="Guitare"><img src={GuitareImage} /> <p>Guitar</p></div>
-                <div class="Musique"><img src={Musiquemage} /> <p>Music</p></div>
-                <div class="Voyager"><img src={VoyageImage} /> <p>Travel</p></div>
-                <div class="Jeu"><img src={JeuImage} /> <p>Videos Games</p></div>
-                <div class="Electronique"><img src={ElectroniqueImage} /> <p>Electronic</p></div>
-                </div>
-        </div>
-    );
-};
+const FilmMotif = () => (
+  <div className="passion-motif motif-film" aria-hidden="true">
+    <span className="film-strip" />
+    <span className="motif-big">24 FPS</span>
+    <span className="film-line" />
+    <span className="film-strip" />
+  </div>
+);
+
+const GameMotif = () => (
+  <div className="passion-motif motif-game" aria-hidden="true">
+    <span className="motif-code">Press start / Explorer</span>
+    <span className="motif-big">NEW GAME</span>
+    <span className="pixel-row">
+      {[0, 1, 2, 3, 4, 5, 6, 7, 8, 9].map((i) => (
+        <i key={i} className={'px p' + (i % 3)} />
+      ))}
+    </span>
+  </div>
+);
+
+const GuitarMotif = () => (
+  <div className="passion-motif motif-guitar" aria-hidden="true">
+    <span className="motif-big">6 CORDES</span>
+    <span className="wave-row">
+      {[14, 26, 40, 22, 34, 48, 28, 18, 38, 52, 30, 20, 42, 26, 36, 16, 32, 46, 24, 38, 20, 30, 44, 18].map((h, i) => (
+        <i key={i} style={{ height: h }} />
+      ))}
+    </span>
+  </div>
+);
+
+const PASSIONS = [
+  {
+    title: 'Cinéma',
+    text: 'Le sens du détail, le rythme et les histoires qui restent.',
+    Motif: FilmMotif,
+  },
+  {
+    title: 'Jeu vidéo',
+    text: 'Explorer des mondes, comprendre leurs règles, relever le défi.',
+    Motif: GameMotif,
+  },
+  {
+    title: 'Guitare',
+    text: 'Chercher le bon accord. Écouter, répéter, trouver le rythme.',
+    Motif: GuitarMotif,
+  },
+];
+
+const Hobbies = () => (
+  <section className="section passions" id="passions">
+    <div className="wrap">
+      <h2 className="section-title passions-title">Pas que des lignes de commande.</h2>
+      <p className="section-intro">Les univers qui nourrissent ma créativité.</p>
+      <div className="cards passion-cards">
+        {PASSIONS.map(({ title, text, Motif }) => (
+          <article className="card passion-card" key={title}>
+            <Motif />
+            <div className="card-body">
+              <h3>{title}</h3>
+              <p>{text}</p>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+);
 
 export default Hobbies;
