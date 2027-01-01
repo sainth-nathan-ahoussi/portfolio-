@@ -401,7 +401,7 @@ h1,h2{font-family:var(--serif);font-weight:500;line-height:1.02;margin:0}
 .job-right .job-node{left:calc(50% + 60px);transform:translate(-50%,-50%)}
 .job-link{position:absolute;grid-column:auto;grid-row:auto;top:50%;left:calc(50% - 130px);width:70px;height:1px;background:#d7e1f0;z-index:1}
 .job-right .job-link{left:calc(50% + 60px);width:70px}
-.job-when{position:absolute;top:50%;left:calc(50% + 118px);transform:translateY(-50%);padding:0;text-align:left;z-index:2}
+.job-when{position:absolute;top:50%;left:calc(50% + 8px);transform:translateY(-50%);padding:0;text-align:left;z-index:2}
 .job-right .job-when{left:auto;right:calc(50% + 118px);padding:0;text-align:right}
 .job-when b{font-size:2.7rem;color:#1e40c8}
 .job-when span{font-size:.72rem;letter-spacing:.14em}
@@ -422,4 +422,21 @@ h1,h2{font-family:var(--serif);font-weight:500;line-height:1.02;margin:0}
   .job-card{padding:26px 22px}
   .job-link{width:65px}
   .job-right .job-link{width:27px}
+}
+
+/* Musique de fond : bouton son fixe, au-dessus de la barre mobile */
+.bg-music{position:fixed;right:18px;bottom:18px;z-index:70;display:flex;align-items:center;gap:10px;background:rgba(8,18,38,.92);border:1px solid rgba(143,188,255,.45);border-radius:999px;padding:8px 14px 8px 8px;box-shadow:0 14px 34px rgba(8,18,38,.35);backdrop-filter:blur(10px)}
+.bg-music-btn{width:38px;height:38px;border-radius:50%;border:1px solid rgba(143,188,255,.55);background:transparent;color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:1.15rem;line-height:1;padding:0}
+.bg-music-btn:hover{background:rgba(143,188,255,.16)}
+.bg-music-btn:focus-visible{outline:2px solid #8fbcff;outline-offset:2px}
+.bg-music-note{opacity:.55;transition:opacity .3s ease}
+.bg-music-note.is-playing{opacity:1;animation:bg-music-pulse 1.6s ease-in-out infinite}
+@keyframes bg-music-pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.18)}}
+.bg-music-volume{width:72px;accent-color:#3d82f6;cursor:pointer}
+@media (max-width:760px){
+  .bg-music{right:14px;bottom:96px;padding:6px 12px 6px 6px}
+  .bg-music-volume{width:56px}
+}
+@media (prefers-reduced-motion:reduce){
+  .bg-music-note.is-playing{animation:none}
 }
