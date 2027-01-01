@@ -397,12 +397,12 @@ h1,h2{font-family:var(--serif);font-weight:500;line-height:1.02;margin:0}
 .job{grid-template-columns:1fr 260px 1fr;padding:0;align-items:center;min-height:0}
 .job-card{width:min(520px,100%);max-width:520px;justify-self:end;margin:0;border:1px solid #e3e9f4;border-radius:10px;background:rgba(255,255,255,.55);padding:34px 36px;box-shadow:none}
 .job-right .job-card{justify-self:start;margin:0}
-.job-node{position:absolute;top:50%;left:calc(50% - 60px);transform:translate(-50%,-50%);width:34px;height:34px;border:1.5px solid #3d82f6;background:#fff;color:#1d4ed8;font-size:.72rem;z-index:3}
+.job-node{position:absolute;grid-column:auto;grid-row:auto;top:50%;left:calc(50% - 60px);transform:translate(-50%,-50%);width:34px;height:34px;border:1.5px solid #3d82f6;background:#fff;color:#1d4ed8;font-size:.72rem;z-index:3}
 .job-right .job-node{left:calc(50% + 60px);transform:translate(-50%,-50%)}
-.job-link{position:absolute;top:50%;left:calc(50% - 130px);width:70px;height:1px;background:#d7e1f0;z-index:1}
+.job-link{position:absolute;grid-column:auto;grid-row:auto;top:50%;left:calc(50% - 130px);width:70px;height:1px;background:#d7e1f0;z-index:1}
 .job-right .job-link{left:calc(50% + 60px);width:70px}
-.job-when{grid-column:3;justify-self:start;padding:0 0 0 84px;align-self:center}
-.job-right .job-when{grid-column:1;justify-self:end;padding:0 84px 0 0;text-align:right}
+.job-when{position:absolute;top:50%;left:calc(50% + 118px);transform:translateY(-50%);padding:0;text-align:left;z-index:2}
+.job-right .job-when{left:auto;right:calc(50% + 118px);padding:0;text-align:right}
 .job-when b{font-size:2.7rem;color:#1e40c8}
 .job-when span{font-size:.72rem;letter-spacing:.14em}
 @media (max-width:980px){
@@ -410,7 +410,7 @@ h1,h2{font-family:var(--serif);font-weight:500;line-height:1.02;margin:0}
   .timeline-snake{left:0;width:84px;height:100%;transform:none}
   .job{grid-template-columns:1fr;padding:30px 0 30px 104px;gap:14px}
   .job-card,.job-right .job-card{grid-column:1;justify-self:stretch;width:auto;max-width:none}
-  .job-when,.job-right .job-when{grid-column:1;justify-self:start;padding:0;text-align:left;order:1}
+  .job-when,.job-right .job-when{position:static;transform:none;grid-column:1;justify-self:start;padding:0;text-align:left;order:1}
   .job-card{order:2}
   .job-node{left:23px;top:58%}
   .job-right .job-node{left:61px}
