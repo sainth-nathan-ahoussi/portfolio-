@@ -18,12 +18,12 @@ const MusicStrip = () => (
 );
 
 const SNAKE_PATH =
-  'M160 0 V110 C160 175 80 175 80 240 V430 C80 495 160 495 160 560 V750 C160 815 80 815 80 880 V1070 C80 1135 140 1135 140 1200';
+  'M190 0 V70 C190 140 70 140 70 210 V450 C70 520 190 520 190 590 V850 C190 920 70 920 70 990 V1500';
 
 const Snake = () => (
   <svg
     className="timeline-snake"
-    viewBox="0 0 240 1200"
+    viewBox="0 0 260 1500"
     preserveAspectRatio="none"
     aria-hidden="true"
     focusable="false"
@@ -39,7 +39,7 @@ const Snake = () => (
         pathLength="300"
         fill="none"
         stroke={segment.color}
-        strokeWidth="18"
+        strokeWidth="22"
         strokeLinecap="butt"
         strokeDasharray={segment.dash}
         strokeDashoffset={segment.offset}
@@ -99,6 +99,7 @@ const Experience = () => {
                   {job.points.map((point) => <p key={point}>{point}</p>)}
                 </div>
               </div>
+              <span className="job-link" aria-hidden="true" />
               <span className="job-node" aria-hidden="true">
                 {String(index + 1).padStart(2, '0')}
               </span>
